@@ -1,0 +1,4 @@
+There are many ways to install Windows on your machine. The most widely used is the conventional way of using a USB-Stick containing an ISO file of Windows. However, this way Windows will automatically install bloatware or built-in applications that take up enough space. For this reason, I use a utility in the Windows installation process, namely [Unattend Winstall by MemtechTips](https://github.com/memstechtips/UnattendedWinstall)
+
+> [!WARNING]
+> Before proceeding with the installation or any major configuration changes, it is highly recommended to create a Restore Point. Make sure you understand the risks and benefits of this file. **Do it at your own risk!**
