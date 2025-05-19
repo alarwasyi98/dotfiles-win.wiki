@@ -20,6 +20,55 @@ This section provides instructions and custom configuration examples for essenti
 * **Location**: `$ENV:USERPROFILE\.gitconfig`
 * **Dependencies**: Lazygit, Delta
 
+Git is the version control system (VCS) designed and developed by Linus Torvalds, the creator of the Linux kernel. Git is now used to maintain AUR packages, as well as many other projects, including sources for the Linux kernel.
+
+`~/.gitconfig` or `~/.config/git/config` file: Values specific personally to you, the user. You can make Git read and write to this file specifically by passing the `--global` option, and this affects all of the repositories you work with on your system. Instead, use `--local` to read and write in specific repository.
+
+I've configured `git` with these command. I wrote git settings as command intentionally so you can execute them individually and know what it does.
+
+```sh
+# 1 Setup user identity
+git config --global user.name "$yourname"
+git config --global user.email "$useremail"
+# 2 Set core behaviour
+git config --global core.editor "code"
+git config --global core.pager "delta"
+git config --global core.autocrlf false
+git config --global core.symlinks true
+git config --global core.longpaths true
+# 3 Set default branch name
+git config --global init.defaultBranch main
+# 4 Set credential helper (read more: https://git-scm.com/docs/git-credential)
+git config --global credential.helper store
+# 5 Set UI color
+git config --global color.ui auto
+# 6 Set VS Code as default difftool
+git config --global difftool.default-difftool.cmd "code --wait --diff \$LOCAL \$REMOTE"
+git config --global difftool.default-difftool.cmd "code --wait --diff \$LOCAL \$REMOTE" # safer repeat due to nested key
+# 7 Set merge and pull option
+git config --global merge.renamelimit 99999
+git config --global merge.conflictstyle zdiff3 # delta setting
+git config --global pull.rebase true
+# 8 Fetch optimization
+git config --global fetch.parallel 0
+# 9 Git Aliases
+git config --global alias.br "branch"
+git config --global alias.chp "cherry-pick --no-commit"
+git config --global alias.ci "commit"
+git config --global alias.co "checkout"
+git config --global alias.ls "log -n20 --pretty=format:'%Cred%h%Creset%C(yellow)%d%Creset %s %C(bold blue)by %an%Creset %C(green)%cr%Creset' --abbrev-commit"
+git config --global alias.mrg "merge --no-commit --no-ff"
+git config --global alias.pl "pull --recurse-submodules"
+git config --global alias.ps "push"
+git config --global alias.smu "submodule update --init"
+git config --global alias.st "status"
+# 10 delta-git diff setting
+git config --global interactive.diffFilter "delta --color-only"
+git config --global delta.navigate true
+```
+
+Otherwise, you can craft your own script to automate these configuration automatically.
+
 ## Neovim
 
 * **Config File**: `init.lua` 
