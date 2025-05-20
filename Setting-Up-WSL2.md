@@ -116,13 +116,49 @@ After that, restart your WSL by turn it off via `cmd` or `pwsh`.
 ```sh
 wsl --shutdown
 ```
+### Setup Locale
+
+Locale are used by [glibc](https://archlinux.org/packages/?name=glibc) and other locale-aware programs or libraries for rendering text, correctly displaying regional monetary values, time and date formats, alphabetic idiosyncrasies, and other locale-specific standards.
+
+To display the currently set locale and its related environmental settings, type:
+
+```sh
+locale
+```
+
+to list all enabled locales, type:
+
+```sh
+locale --all-locales
+```
+
+set the default `locale`
+
+```sh
+echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
+echo "LANG=en_US.UTF-8" > /etc/locale.conf
+echo "LC_ALL=en_US.UTF-8" >> /etc/environment
+locale-gen en_US.UTF-8
+```
+
+> [!note] 
+> `locale-gen` is used for generate the locale, and `UTF-8` is recommended over other character sets
+
 ### Sudoers
 
-This operation will give user-group elevated rights to run any command. So if you didn't do this step, you will still using `root` user instead of yours. This step can be skipped when you running Linux in virtual desktop. 
+This operation will give user-group elevated rights to run any command. So if you didn't do this step, you will still using `root` user instead of yours. This step can be skipped when you running Linux in virtual desktop.
+
+Install `sudo`, `git` and `vi` as prerequisites
+
+```sh
+pacman -S sudo git vi
+```
+
+After that, you can now access to sensitive filesystem. Run these commands as `root`. If you was in your different users, type `sudo su` first.
 
 ```sh
 # Give the user sudo acceess
-EDITOR=vim visudo
+EDITOR=vi visudo
 # Scroll down and Uncomment this line
 %wheel ALL=(ALL:ALL) ALL
 # alternative oneliner command
@@ -130,19 +166,41 @@ echo "%wheel ALL=(ALL) ALL" > /etc/sudoers.d/wheel
 ```
 
 Congratulation! Now your user has sudo access and could eliminate any commands.
+
 ### Package Managers
 
-I this step you will command Linux to setup the package manager and tell them pull request from fastest repo mirror list available. 
+In this step you will direct Linux to setup the package manager and tell them pull request from fastest repo mirror list available. 
 
 Keep in mind that you can using any package manager that compatible with the kernel. So you can configure any packages partially using various package managers.
 
-`pacman` stands for Package Manager is the default on your arch system. WSL is sutomatically generate keyring so you dont have to do this anymore
+`pacman` stands for Package Manager is the default on your arch system. WSL is sutomatically generate keyring so you dont have to do this anymore.
 
 ```sh
 sudo pacman-key --init
 sudo pacman-key --populate
 sudo pacman -Sy archlinux-keyring
 sudo pacman -Su
+```
+
+Update all of packages repo(s) and upgrade them. It's like running `sudo apt-update && sudo apt-full-upgrade` in Ubuntu
+
+```sh
+sudp pacman -Syuu
+```
+
+We can little bit configure `pacman` to show us "eating pacman" as progress bar. I'll show you how. Type this first:
+
+```sh
+sudo vim /etc/pacman.conf
+```
+
+You will prompted to `/etc/pacman.conf` file which is the `pacman` config file. Uncomment or add the following lines:
+
+```sh
+Color
+VerbosePkgLists
+ParallelDownloads=5
+ILoveCandy
 ```
 
 In the other hand, `yay` and `paru` is an Arch User Repository (AUR) that maintained by its users. If you want to get the full capability of `yay` and `paru`, do these steps:
@@ -163,34 +221,6 @@ cd paru
 makepkg -si
 ```
 
-
-### Setup Locale
-
-Locale are used by [glibc](https://archlinux.org/packages/?name=glibc) and other locale-aware programs or libraries for rendering text, correctly displaying regional monetary values, time and date formats, alphabetic idiosyncrasies, and other locale-specific standards.
-
-To display the currently set locale and its related environmental settings, type:
-
-```sh
-locale
-```
-
-to list all enabled locales, type:
-
-```sh
-locale --all-locales
-```
-
-set the default `locale`
-
-```sh
-echo "LC_ALL=en_US.UTF-8" >> /etc/environment
-echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen
-echo "LANG=en_US.UTF-8" > /etc/locale.conf
-locale-gen en_US.UTF-8
-```
-
-> [!note] 
-> `locale-gen` is used for generate the locale, and `UTF-8` is recommended over other character sets
 ## Development Environment
 
 There's several programs to make everything running properly.  Here's the list of configured packages of the dotfiles. 
@@ -237,6 +267,6 @@ cd .dotfiles
 ```sh
 stow .
 # or
-stow [individual apps] # i.e stow nvim bat lasygit | so on
+stow {individual apps} # i.e stow nvim bat lasygit and so on
 ```
 
