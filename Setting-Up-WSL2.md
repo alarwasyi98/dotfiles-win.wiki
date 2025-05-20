@@ -82,40 +82,6 @@ wsl --unregister -d [distro]
 
 After finished installing Linux distribution, it's recommended to update and upgrade the system and repo before doing any operation. 
 
-### Users Management
-
-At the first time you login to your WSL, you'll logged on as `root`. If you wan to add you name or other users, you have to add them to the wheel group. 
-
-First thing first, add your `root` user a password so it can be (at least) secure. The letter should be invisible by default, so triple check it.
-
-```sh
-passwd
-```
-
-So let's create a new users using following command, the command should create a directory based on your `username`, input your username into groups, and set bash as default login shell.
-
-```sh
-useradd --create-home --groups wheel --shell /bin/bash yourusername
-passwd yourusername
-```
-
-To setup default user in WSL is kinda different with OG Arch Linux. Set default user login by edit `/etc/wsl.conf` file and write down this letter:
-
-```sh
-[user]
-default=yourusername
-```
-
-```sh
-echo "[user]" | sudo tee -a /etc/wsl.conf
-echo "default=yourusername" | sudo tee -a /etc/wsl.conf
-```
-
-After that, restart your WSL by turn it off via `cmd` or `pwsh`.
-
-```sh
-wsl --shutdown
-```
 ### Setup Locale
 
 Locale are used by [glibc](https://archlinux.org/packages/?name=glibc) and other locale-aware programs or libraries for rendering text, correctly displaying regional monetary values, time and date formats, alphabetic idiosyncrasies, and other locale-specific standards.
@@ -166,6 +132,41 @@ echo "%wheel ALL=(ALL) ALL" > /etc/sudoers.d/wheel
 ```
 
 Congratulation! Now your user has sudo access and could eliminate any commands.
+
+### Users Management
+
+At the first time you login to your WSL, you'll logged on as `root`. If you wan to add you name or other users, you have to add them to the wheel group. 
+
+First thing first, add your `root` user a password so it can be (at least) secure. The letter should be invisible by default, so triple check it.
+
+```sh
+passwd
+```
+
+So let's create a new users using following command, the command should create a directory based on your `username`, input your username into groups, and set bash as default login shell.
+
+```sh
+useradd --create-home --groups wheel --shell /bin/bash yourusername
+passwd yourusername
+```
+
+To setup default user in WSL is kinda different with OG Arch Linux. Set default user login by edit `/etc/wsl.conf` file and write down this letter:
+
+```sh
+[user]
+default=yourusername
+```
+
+```sh
+echo "[user]" | sudo tee -a /etc/wsl.conf
+echo "default=yourusername" | sudo tee -a /etc/wsl.conf
+```
+
+The change will apply at the next session. To terminate your current session, run the following command in a PowerShell prompt:
+
+```sh
+wsl --terminate archinux
+```
 
 ### Package Managers
 
