@@ -30,27 +30,35 @@ I've configured `git` with these command. I wrote git settings as command intent
 # 1 Setup user identity
 git config --global user.name "$yourname"
 git config --global user.email "$useremail"
+
 # 2 Set core behaviour
 git config --global core.editor "code"
-git config --global core.pager "delta"
+git config --global core.pager "delta" # delta required
 git config --global core.autocrlf false
 git config --global core.symlinks true
 git config --global core.longpaths true
+
 # 3 Set default branch name
 git config --global init.defaultBranch main
+
 # 4 Set credential helper (read more: https://git-scm.com/docs/git-credential)
 git config --global credential.helper store
+
 # 5 Set UI color
 git config --global color.ui auto
+
 # 6 Set VS Code as default difftool
 git config --global difftool.default-difftool.cmd "code --wait --diff \$LOCAL \$REMOTE"
 git config --global difftool.default-difftool.cmd "code --wait --diff \$LOCAL \$REMOTE" # safer repeat due to nested key
+
 # 7 Set merge and pull option
 git config --global merge.renamelimit 99999
 git config --global merge.conflictstyle zdiff3 # delta setting
 git config --global pull.rebase true
+
 # 8 Fetch optimization
 git config --global fetch.parallel 0
+
 # 9 Git Aliases
 git config --global alias.br "branch"
 git config --global alias.chp "cherry-pick --no-commit"
@@ -62,6 +70,7 @@ git config --global alias.pl "pull --recurse-submodules"
 git config --global alias.ps "push"
 git config --global alias.smu "submodule update --init"
 git config --global alias.st "status"
+
 # 10 delta-git diff setting
 git config --global interactive.diffFilter "delta --color-only"
 git config --global delta.navigate true
@@ -73,7 +82,7 @@ Otherwise, you can craft your own script to automate these configuration automat
 
 * **Config File**: `init.lua` 
 * **Location**: `$ENV:LOCALAPPDATA\nvim`
-* **Dependencies**: C Compiler, Fzf, fd-find, ripgrep, Nerd-Fonts, lazygit (optional)
+* **Dependencies**: C Compiler, fzf, fd-find, ripgrep, Nerd-Fonts, lazygit (optional)
 
 Neovim is a modern, highly extensible text editor that's a fork of the original Vim editor, built to be more flexible and easier to use. It's designed for programmers and other users who need a powerful, customizable editor for various tasks, including writing code, editing text files, and more.
 
@@ -81,7 +90,7 @@ Neovim is a modern, highly extensible text editor that's a fork of the original 
 
 LazyVim: Setting up Neovim from scratch can be a bit daunting, as it requires configuring many things manually. LazyVim is a "Neovim distribution" (often called a "distro"). It comes pre-configured with a lot of sensible defaults, useful plugins, and a nice interface, making it much easier to get started. Here's the steps:
 
-* Backup and even remove your current configuration
+* Backup or even remove your current configuration
   
   ```powershell
   Move-Item $env:LOCALAPPDATA\\nvim $env:LOCALAPPDATA\\nvim.bak
