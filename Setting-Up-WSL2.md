@@ -47,16 +47,16 @@ Make sure you have all requierements above to running Linux on your Windows mach
 wsl --update
 ```
 
-> [!note] 
+> [!important] 
 > It's recommended to have WSL Version 2.4.4 or above to running any available distro properly. Run wsl --version to verify.
 
-After the installation process is finished, restart your computer you can list all available distribution you can installed in with:
+After the installation process is finished, restart your computer! list all available distribution that can be installed in with:
 
 ```sh
 wsl --list --online
 ```
 
-I this case, I will install archlinux that officially join WSL on March 2025. 
+ArchLinux became an officially supported WSL distribution in March 2025, and I'm happy to check it out. 
 
 ```sh
 wsl --install archlinux
@@ -75,7 +75,7 @@ wsl --terminate -d [distro]
 wsl --unregister -d [distro]
 ```
 
-> [!warning]
+> [!caution]
 > Don’t use `wsl --uninstall` command to remove a distro. It will completely remove WSL itself from your computer
 
 ## Post-Installation
@@ -113,15 +113,22 @@ locale-gen en_US.UTF-8
 
 ### Sudoers
 
-This operation will give user-group elevated rights to run any command. So if you didn't do this step, you will still using `root` user instead of yours. This step can be skipped when you running Linux in virtual desktop.
+This operation will configure Elevated Rights for Non-Root Users.  By default, WSL launches as the `root` user. This step grants your user account elevated privileges to run commands without `sudo`.
+
 
 Install `sudo`, `git`, `vim` and `vi` as prerequisites
 
 ```sh
-pacman -S sudo git vi
+pacman -S sudo git vim vi
 ```
 
-After that, you can now access to sensitive filesystem. Run these commands as `root`. If you was in your different users, type `sudo su` first.
+To modify sensitive system files, which is `visudo`, run the following commands as the `root` user. If you're currently logged in as a different user, first elevate privileges by executing:  
+
+```sh
+sudo su
+```
+
+And then, execute these conmands:
 
 ```sh
 # Give the user sudo acceess
@@ -132,7 +139,7 @@ EDITOR=vi visudo
 echo "%wheel ALL=(ALL) ALL" > /etc/sudoers.d/wheel
 ```
 
-> [!tip] Pro Tips
+> [!tip]
 > Always validate `visudo` after editing and make sure everything's good.
 > 
 >```sh
@@ -143,15 +150,15 @@ Congratulation Pal! Now your user has sudo access and could eliminate any comman
 
 ### Users Management
 
-At the first time you login to your WSL, you'll logged on as `root`. If you wan to add different users, you have to add them to `wheel` group. 
-
-First thing first, give your `root` user a password so it can be (at least) secure. The letter should be invisible by default, so triple check it.
+When you first launch WSL, you’re automatically logged in as `root`. To give the `root` user a password, type:
 
 ```sh
 passwd
 ```
 
-So let's create a new users using following command, the command should create a directory based on your `username`, input your username into groups, and set bash as default login shell.
+*Type carefully*: Password characters are invisible. Use a strong password (12+ chars, mix of cases/numbers/symbols).  
+
+So let's create a new users using following command, the command would create a directory based on your username, input your username into groups, and set bash as default login shell.
 
 ```sh
 useradd --create-home --groups wheel --shell /bin/bash yourusername
@@ -184,10 +191,6 @@ wsl --terminate archinux
 
 ### Package Managers
 
-In this step you will direct Linux to setup the package manager and tell them pull request from fastest repo mirror list available. 
-
-Keep in mind that you can using any package manager that compatible with the kernel. So you can configure any packages partially using various package managers.
-
 `pacman` stands for Package Manager is the default on your arch system. WSL is sutomatically generate keyring so you dont have to do this anymore.
 
 ```sh
@@ -200,11 +203,11 @@ sudo pacman -Su
 Update all of packages repo(s) and upgrade them. It's like running `sudo apt-update && sudo apt-full-upgrade` in Ubuntu
 
 ```sh
-sudp pacman -Syuu
+sudo pacman -Syuu
 ```
 
 >  [!tip]
-> We can little bit modify `pacman` to show us "eye candy" as progress bar. I'll show you how. Type this first:
+> We can do more modification for `pacman` to show us "eye candy" as progress bar. I'll show you how. Type this first:
 > 
 > ```sh
 > sudo vim /etc/pacman.conf
@@ -221,8 +224,8 @@ sudp pacman -Syuu
 
 In the other hand, `yay` and `paru` is an Arch User Repository (AUR). AUR is a community driven repository by Arch users. If you want to add  `yay` and `paru` as alternative to `pacman`, do these steps:
 
-> [!caution]
-> Make sure you have `base-devel` installed properly to build the package
+> [!warning]
+> Make sure you have `base-devel` installed properly to build the packages
 
 ```sh
 # yay
@@ -243,7 +246,7 @@ There's several programs to make everything running properly.  Here's the list o
 
 ```sh
 # Code Editor
-sudo pacman -Sy vim neovim nano emacs
+sudo pacman -Sy vi vim neovim nano
 
 # Shell(s)
 bash bash-completion fish zsh zsh-autocomplete zsh-autosuggestions zsh-syntax-hightlighting zsh-history-substring-search
@@ -255,7 +258,7 @@ sudo pacman -Sy bat fzf fd ripgrep zoxide stow eza curl wget zip unzip jq trash-
 sudo pacman -Sy ttf-firacode-nerd ttf-hack-nerd 
 
 # Neovim dependencies
-sudo pacman -Sy neovim git wget curl lazygit base-devel fzf ripgrep fd imagemagick
+sudo pacman -Sy --needed neovim git wget curl lazygit base-devel fzf ripgrep fd
 
 # Some interesting tools
 googler #cli-browser
@@ -272,7 +275,7 @@ yay -S shell-color-scripts-git # show unique ASCII
 
 Seting up everything from scratch will take a long time. There's several ways to automate task in Linux and UNIX system. However, we will take the dotfiles method which is popular method around Linux community to automate simple even complex tasks. 
 
-I use `stow` as dotfiles manager. Stow is a symlink(s) farm that collect configured symlink and contribute it whenever prompted.
+I use `stow` as my dotfiles manager. Stow is a GNU utility that organizes configuration files into a central directory and creates symbolic links to their proper system locations. 
 
 ```sh
 # Dotfiles Installation
