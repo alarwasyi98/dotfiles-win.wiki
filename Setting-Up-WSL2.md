@@ -80,7 +80,8 @@ wsl --unregister -d [distro]
 
 ## Post-Installation
 
-After finished installing Linux distribution, it's recommended to update and upgrade the system and repo before doing any operation. 
+> [!tip]
+> Keep in mind that the images are built regularly, it is strongly recommended running `pacman -Syu` right after the first launch due to the rolling release nature of Arch Linux.
 
 ### Setup Locale
 
@@ -114,7 +115,7 @@ locale-gen en_US.UTF-8
 
 This operation will give user-group elevated rights to run any command. So if you didn't do this step, you will still using `root` user instead of yours. This step can be skipped when you running Linux in virtual desktop.
 
-Install `sudo`, `git` and `vi` as prerequisites
+Install `sudo`, `git`, `vim` and `vi` as prerequisites
 
 ```sh
 pacman -S sudo git vi
@@ -131,13 +132,20 @@ EDITOR=vi visudo
 echo "%wheel ALL=(ALL) ALL" > /etc/sudoers.d/wheel
 ```
 
-Congratulation! Now your user has sudo access and could eliminate any commands.
+> [!tip] Pro Tips
+> Always validate `visudo` after editing and make sure everything's good.
+> 
+>```sh
+> sudo visudo -c
+> ```
+
+Congratulation Pal! Now your user has sudo access and could eliminate any commands.
 
 ### Users Management
 
-At the first time you login to your WSL, you'll logged on as `root`. If you wan to add you name or other users, you have to add them to the wheel group. 
+At the first time you login to your WSL, you'll logged on as `root`. If you wan to add different users, you have to add them to `wheel` group. 
 
-First thing first, add your `root` user a password so it can be (at least) secure. The letter should be invisible by default, so triple check it.
+First thing first, give your `root` user a password so it can be (at least) secure. The letter should be invisible by default, so triple check it.
 
 ```sh
 passwd
@@ -160,6 +168,12 @@ default=yourusername
 ```sh
 echo "[user]" | sudo tee -a /etc/wsl.conf
 echo "default=yourusername" | sudo tee -a /etc/wsl.conf
+```
+
+If you're lost, you can use this PowerShell command to set default user-login. **ensure that the user has been created.**
+
+```sh
+wsl --manage archlinux --set-default-user <username>
 ```
 
 The change will apply at the next session. To terminate your current session, run the following command in a PowerShell prompt:
@@ -189,25 +203,26 @@ Update all of packages repo(s) and upgrade them. It's like running `sudo apt-upd
 sudp pacman -Syuu
 ```
 
-We can little bit configure `pacman` to show us "eating pacman" as progress bar. I'll show you how. Type this first:
+>  [!tip]
+> We can little bit modify `pacman` to show us "eye candy" as progress bar. I'll show you how. Type this first:
+> 
+> ```sh
+> sudo vim /etc/pacman.conf
+> ```
+> You will prompted to `/etc/pacman.conf` file which is the `pacman` config file. Uncomment or append these following lines:
+> 
+> ```sh
+> Color
+> VerbosePkgLists
+> ParallelDownloads=5
+> ILoveCandy
+> ```
+> If you still can't see the "eye candy", comment `NoProgressBar`
 
-```sh
-sudo vim /etc/pacman.conf
-```
-
-You will prompted to `/etc/pacman.conf` file which is the `pacman` config file. Uncomment or add the following lines:
-
-```sh
-Color
-VerbosePkgLists
-ParallelDownloads=5
-ILoveCandy
-```
-
-In the other hand, `yay` and `paru` is an Arch User Repository (AUR) that maintained by its users. If you want to get the full capability of `yay` and `paru`, do these steps:
+In the other hand, `yay` and `paru` is an Arch User Repository (AUR). AUR is a community driven repository by Arch users. If you want to add  `yay` and `paru` as alternative to `pacman`, do these steps:
 
 > [!caution]
-> Make sure you have install `base-devel` or `build-essential` in ubuntu.
+> Make sure you have `base-devel` installed properly to build the package
 
 ```sh
 # yay
@@ -247,7 +262,7 @@ googler #cli-browser
 xdg-user-dirs # well-known directory
 
 ### ONELINER ###
-sudo pacman -Sy base-devel vim neovim bash bash-completion fish zsh zsh-autocomplete zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search bat fzf fd ripgrep zoxide stow eza curl wget zip unzip jq trash-cli tmux lazygit starship git-delta imagemagick
+sudo pacman -Sy base-devel vim neovim bash bash-completion fish zsh zsh-autocomplete zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search bat fzf fd ripgrep zoxide stow eza curl wget zip unzip jq trash-cli tmux lazygit starship git-delta
 
 # Miscellaneous
 yay -S shell-color-scripts-git # show unique ASCII
@@ -268,6 +283,6 @@ cd .dotfiles
 ```sh
 stow .
 # or
-stow {individual apps} # i.e stow nvim bat lasygit and so on
+stow <apps> # i.e stow nvim | and so on
 ```
 
