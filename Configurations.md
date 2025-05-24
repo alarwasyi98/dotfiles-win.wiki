@@ -14,6 +14,54 @@ This section provides instructions and custom configuration examples for essenti
 * **Location**: `$ENV:USERPROFILE\.config\wezterm`
 * **Dependencies**: Nerd-Fonts
 
+## Bat
+
+`bat` can also be customized with a configuration file. The location of the file is dependent on your operating system. To get the default path for your system, call
+
+```shell
+bat --config-file
+```
+
+Alternatively, you can use `BAT_CONFIG_PATH` or `BAT_CONFIG_DIR` environment variables to point `bat` to a non-default location of the configuration file or the configuration directory respectively:
+
+```shell
+export BAT_CONFIG_PATH="/path/to/bat/bat.conf"
+export BAT_CONFIG_DIR="/path/to/bat"
+```
+
+```powershell
+Set-Item -Force -Path "ENV:BAT_CONFIG_PATH" -Value "path/to/bat/config"
+Set-Item -Force -Path "ENV:BAT_CONFIG_DIR" -Value "path/to/bat/"
+```
+
+A default configuration file can be created with the `--generate-config-file` option.
+
+```shell
+bat --generate-config-file
+```
+
+There is also now a systemwide configuration file, which is located under `/etc/bat/config` on Linux and Mac OS and `C:\ProgramData\bat\config` on windows. If the system wide configuration file is present, the content of the user configuration will simply be appended to it.
+
+The configuration file is a simple list of command line arguments. Use `bat --help` to see a full list of possible options and values. In addition, you can add comments by prepending a line with the `#` character.
+
+Example configuration file:
+
+```shell
+# Set the theme to "Gruvbox"
+--theme="gruvbox-dark"
+
+# Show line numbers, Git modifications and file header (but no grid)
+--style="numbers,changes,header"
+
+# Use italic text on the terminal (not supported on all terminals)
+--italic-text=always
+
+# Use C++ syntax for Arduino .ino files
+--map-syntax "*.ino:C++"
+```
+
+Refer to [Bat Docs](https://github.com/sharkdp/bat#configuration-file)
+
 ## Git
 
 * **Config File**: `.gitconfig`
@@ -85,6 +133,11 @@ Otherwise, you can craft your own script to automate these configuration automat
 * **Dependencies**: C Compiler, fzf, fd-find, ripgrep, Nerd-Fonts, lazygit (optional)
 
 Neovim is a modern, highly extensible text editor that's a fork of the original Vim editor, built to be more flexible and easier to use. It's designed for programmers and other users who need a powerful, customizable editor for various tasks, including writing code, editing text files, and more.
+
+> [!important]
+> Its important to installing C Compiler / Build Tools for Language Server Protocol (LSP) capability in neovim. 
+> Simply download [This MinGW Binaries Bundle Files](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z) and extract it to `C:\` directory and add `C:\\minGW64\\bin` path to `$PATH` Evironment Variable. 
+> See [define environment variable in Windows](https://github.com/alarwasyi98/dotfiles-win/wiki/Environment-Variables)
 
 ### LazyVim Installation
 

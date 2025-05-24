@@ -1,10 +1,11 @@
-### Table of Contents
+## Table of Contents
+
 * [Home](https://github.com/alarwasyi98/dotfiles-win/wiki/Home)
 * [Installing Windows](https://github.com/alarwasyi98/dotfiles-win/wiki/Installing-Windows)
 * [Package Manegement](https://github.com/alarwasyi98/dotfiles-win/wiki/Package-Management)
 * [Applications](https://github.com/alarwasyi98/dotfiles-win/wiki/Applications)
 * [Configurations](https://github.com/alarwasyi98/dotfiles-win/wiki/Configurations)
 * [Setup WSL](https://github.com/alarwasyi98/dotfiles-win/wiki/Setting-Up-WSL)
-* [Environtment Variables](https://github.com/alarwasyi98/dotfiles-win/wiki/Environtment-Variables)
+* [Environment Variables](https://github.com/alarwasyi98/dotfiles-win/wiki/Environment-Variables)
 * [Extensions](https://github.com/alarwasyi98/dotfiles-win/wiki/Extensions)
 * [FAQ](https://github.com/alarwasyi98/dotfiles-win/wiki/FAQ)

@@ -22,6 +22,7 @@ Insttead of using Microsoft Store, I prefered using `winget` or other Package Ma
 | Chrome       | Web Browser, developed by Google                                                                                | `winget install --Id Google.Chrome -e`         |
 | Edge         | Web Browser, developed by Microsoft                                                                             | `winget install --Id Microsoft.Edge -e`        |
 | Firefox      | Web Browser, developed by Mozilla                                                                               | `winget install --Id Mozilla.Firefox -e`       |
+| Zen          | Free and Open-source Modern Browser                                                                             | `winget install --Id Zen-Team.Zen-Browser -e`  |
 | Files        | A FOSS File Explorer Alternative with extensive features and beautiful UI.                                      | `winget install --id FilesCommunity.Files -e`  |
 | Notepad Apps | Modern, lightweight text editor with a fluent design.                                                           | `winget install --id JackieLiu.NotepadsApp -e` |
 | VLC Player   | Free and open-source cross-platform multimedia player.                                                          | `winget install --id VideoLAN.VLC -e`          |
@@ -70,6 +71,7 @@ winget install --id Bitwarden.Bitwarden -e --silent
 && winget install --id Google.Chrome -e --silent
 && winget install --id Microsoft.Edge -e --silent
 && winget install --id Mozilla.Firefox -e --silent
+&& winget install --id Zen-Team.Zen-Browser -e --silent
 && winget install --id FilesCommunity.Files -e --silent
 && winget install --id JackieLiu.NotepadsApp -e --silent
 && winget install --id VideoLAN.VLC -e --silent
@@ -105,7 +107,6 @@ In the other hand, there are some applications that run without a Graphical User
 | fzf          | `fzf`       | A general-purpose command-line fuzzy finder.                                                                  | `winget install --id junegunn.fzf -e`            |
 | Git          | `git`       | A distributed version control system for tracking changes in source code.                                     | `winget install --id Git.Git -e`                 |
 | Lazygit      | `lazygit`   | A simple terminal UI for git commands.                                                                        | `winget install --id JesseDuffield.lazygit -e`   |
-| LLVM         | `llvm`      | A Project of bundling C Compiler developed by Illinoise Uni Student                                           | `winget install --id LLVM.LLVM -e`               |
 | Neovim       | `nvim`      | A hyperextensible Vim-based text editor.                                                                      | `winget install --id Neovim.Neovim -e`           |
 | Node.js LTS  | `node`      | A JavaScript runtime built on Chrome's V8 JavaScript engine.                                                  | `winget install --id OpenJS.NodeJS.LTS -e`       |
 | Nushell      | `nu`        | A new type of shell that focuses on structured data.                                                          | `winget install --id Nushell.Nushell -e`         |
@@ -120,10 +121,10 @@ In the other hand, there are some applications that run without a Graphical User
 winget install --id sharkdp.bat -e --silent 
 && winget install --id aristocratos.btop4win -e --silent 
 && winget install --id dandavison.delta -e --silent 
+&& winget install --id sharkdp.fd -e --silent
 && winget install --id junegunn.fzf -e --silent 
 && winget install --id Git.Git -e --silent 
 && winget install --id JesseDuffield.lazygit -e --silent
-&& winget install --id LLVM.LLVM -e --silent
 && winget install --id Neovim.Neovim -e --silent 
 && winget install --id OpenJS.NodeJS.LTS -e --silent 
 && winget install --id Nushell.Nushell -e --silent 
@@ -132,7 +133,6 @@ winget install --id sharkdp.bat -e --silent
 && winget install --id BurntSushi.ripgrep.MSVC -e --silent 
 && winget install --id Starship.Starship -e --silent 
 && winget install --id ajeetdsouza.zoxide -e --silent 
-&& winget install --id sharkdp.fd -e --silent
 ```
 
 Currently, Superfile (`spf`) is not yet available in the `winget` repo, instead you can use this official command or install it via `scoop`
