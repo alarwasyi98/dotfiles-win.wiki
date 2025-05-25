@@ -7,5 +7,6 @@
 * [Configurations](https://github.com/alarwasyi98/dotfiles-win/wiki/Configurations)
 * [Setup WSL](https://github.com/alarwasyi98/dotfiles-win/wiki/Setting-Up-WSL)
 * [Environment Variables](https://github.com/alarwasyi98/dotfiles-win/wiki/Environment-Variables)
+* [Tweaks & Tricks](https://github.com/alarwasyi98/dotfiles-win/wiki/Tweaks-&-Tricks)
 * [Extensions](https://github.com/alarwasyi98/dotfiles-win/wiki/Extensions)
 * [FAQ](https://github.com/alarwasyi98/dotfiles-win/wiki/FAQ)
