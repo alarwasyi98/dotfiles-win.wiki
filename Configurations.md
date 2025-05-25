@@ -4,6 +4,8 @@ This section provides instructions and custom configuration examples for essenti
 
 ## Windows Terminal
 
+![Screenshot_90](https://github.com/user-attachments/assets/be0339fc-1cfd-4156-9fa8-d83acc34387b)
+
 * **Config File**: `Microsoft.PowerShell_Profile.ps1`
 * **Location**: `C:\Users\username\Documents\PowerShell`
 * **Dependencies**: Nerd-Fonts
@@ -127,6 +129,8 @@ git config --global delta.navigate true
 Otherwise, you can craft your own script to automate these configuration automatically.
 
 ## Neovim
+
+![Screenshot_92](https://github.com/user-attachments/assets/6827e15f-f507-4ab6-a2dd-6230627a4512)
 
 * **Config File**: `init.lua` 
 * **Location**: `$ENV:LOCALAPPDATA\nvim`
