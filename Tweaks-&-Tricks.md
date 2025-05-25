@@ -1,17 +1,28 @@
 To make some tweaks to Windows and improve the consistency of their UI, there are several applications that can handle and solve such issues. The following tweaks and tips will make your windows fully follow Fluent Design principles.
 
 <details>
-<summary>Screenshots</summary>
 
-![screenshot-1](image.png)
+<summary>Showcase</summary>
+
+_Currently Applied Scheme: **Gruvbox**_
+
+### Spotify Interface
+
+![Screenshot_83](https://github.com/user-attachments/assets/b0b95841-6902-490b-bb37-84723132c8fe)
+
+### File Manager Appearance
+
+![Screenshot_85](https://github.com/user-attachments/assets/3be6ba02-0c0a-4711-ad0d-fb748454e246)
+
+### VS Code Appearance
+
+![Screenshot_93](https://github.com/user-attachments/assets/072fc3c8-6a85-4b15-8963-71f52bdc8d23)
 
 </details>
 
 ## Getting Started
 
 These applications help bridge the gap between Windows’ native UI and Fluent Design principles (acrylic blur, mica effects, consistent animations).  
-
-
 
 | Tool                  | Description                                   | Download                                                          |
 | --------------------- | --------------------------------------------- | ----------------------------------------------------------------- |
