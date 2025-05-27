@@ -58,13 +58,13 @@ Insttead of using Microsoft Store, I prefered using `winget` or other Package Ma
 
 ## Utilities
 
-| Package Name      | Description                                            | Winget Command                                 |
-| ----------------- | ------------------------------------------------------ | ---------------------------------------------- |
-| Character Map UWP | Modern UWP replacement for the classic Character Map.  | `winget install --id 9WZDNCRDXF41 -e`          |
-| Lightshot         | Fast and easy screenshot tool.                         | `winget install --id Skillbrains.Lightshot -e` |
-| Nilesoft Shell    | Powerful context menu manager for Windows.             | `winget install --id Nilesoft.Shell -e`        |
-| ShareX            | Screen capture, file sharing, and productivity tool.   | `winget install --id ShareX.ShareX -e`         |
-| WinRAR            | Powerful archive manager supporting RAR and ZIP files. | `winget install --id RARLab.WinRAR -e`         |
+| Package Name   | Description                                            | Winget Command                                 |
+| -------------- | ------------------------------------------------------ | ---------------------------------------------- |
+| Lightshot      | Fast and easy screenshot tool.                         | `winget install --id Skillbrains.Lightshot -e` |
+| Nilesoft Shell | Powerful context menu manager for Windows.             | `winget install --id Nilesoft.Shell -e`        |
+| ShareX         | Screen capture, file sharing, and productivity tool.   | `winget install --id ShareX.ShareX -e`         |
+| WinRAR         | Powerful archive manager supporting RAR and ZIP files. | `winget install --id RARLab.WinRAR -e`         |
+
 
 ```sh
 winget install --id Bitwarden.Bitwarden -e --silent
@@ -94,6 +94,7 @@ winget install --id Bitwarden.Bitwarden -e --silent
 && winget install --id ShareX.ShareX -e --silent
 && winget install --id RARLab.WinRAR -e --silent
 ```
+
 # Command Line Tools
 
 In the other hand, there are some applications that run without a Graphical User Interface (GUI) that support the software development experience. These applications are usually some utilities, essential tools, and some other tools that can improve our productivity workflow in the development process. 

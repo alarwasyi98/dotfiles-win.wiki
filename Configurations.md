@@ -1,22 +1,26 @@
 # Program Configuration
 
-This section provides instructions and custom configuration examples for essential tools in your Windows development environment. Each section contains the configuration file location and key customizations applied
+This section provides instructions and custom configuration after installing essential tools. I prioritize performance, consistency across environments, and aesthetics for daily use. Each section contains the configuration file location and key customizations applied.
 
 ## Windows Terminal
 
 ![Screenshot_90](https://github.com/user-attachments/assets/be0339fc-1cfd-4156-9fa8-d83acc34387b)
 
-* **Config File**: `Microsoft.PowerShell_Profile.ps1`
-* **Location**: `C:\Users\username\Documents\PowerShell`
+* **Config File**: [`setting.json`](https://github.com/alarwasyi98/dotfiles-win/tree/main/terminal)
+* **Location**: `$ENV:LOCALAPPDATA\Packages\Windows.Terminal`
 * **Dependencies**: Nerd-Fonts
 
 ## WezTerm
 
-* **Config File**: `wezterm.lua`
+* **Config File**: [`wezterm.lua`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/wezterm)
 * **Location**: `$ENV:USERPROFILE\.config\wezterm`
 * **Dependencies**: Nerd-Fonts
 
 ## Bat
+
+* **Config File**: [`config`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/bat)
+* **Location**: `$ENV:APPDATA\bat\`
+* **Dependencies**: `less`, `more`, Visual C++ Redistributable
 
 `bat` can also be customized with a configuration file. The location of the file is dependent on your operating system. To get the default path for your system, call
 
@@ -66,7 +70,7 @@ Refer to [Bat Docs](https://github.com/sharkdp/bat#configuration-file)
 
 ## Git
 
-* **Config File**: `.gitconfig`
+* **Config File**: [`.gitconfig`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/git)
 * **Location**: `$ENV:USERPROFILE\.gitconfig`
 * **Dependencies**: Lazygit, Delta
 
@@ -132,7 +136,7 @@ Otherwise, you can craft your own script to automate these configuration automat
 
 ![Screenshot_92](https://github.com/user-attachments/assets/6827e15f-f507-4ab6-a2dd-6230627a4512)
 
-* **Config File**: `init.lua` 
+* **Config File**: [`init.lua`](https://github.com/alarwasyi98/nvim)
 * **Location**: `$ENV:LOCALAPPDATA\nvim`
 * **Dependencies**: C Compiler, fzf, fd-find, ripgrep, Nerd-Fonts, lazygit (optional)
 
@@ -204,26 +208,26 @@ The files `autocmds.lua`, `keymaps.lua`, `lazy.lua` and `options.lua` unde
 
 ## NuShell
 
-* **Config File**: `config.nu`
+* **Config File**: [`config.nu`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/nushell)
 * **Location**: `$ENV:APPDATA\nushell`
 * **Dependencies**: None
 
 
 ## PowerShell
 
-* **Config File**: `Microsoft.PowerShell_Profile.ps1`
+* **Config File**: [`Microsoft.PowerShell_Profile.ps1`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/powershell)
 * **Location**: `$ENV:USERPROFILE\Documents\PowerShell`
 * **Dependencies**: Terminal, Nerd-Fonts
 
 ## Starship
 
-* **Config File**: `starship.toml`
+* **Config File**: [`starship.toml`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/starship)
 * **Location**: `$ENV:USERPROFILE\.config\starship`
 * **Dependencies**: Nerd-Fonts, Terminal, Shell
 
 ## Superfile
 
-* **Config File**: `config.toml`
+* **Config File**: [`config.toml`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/superfile)
 * **Location**: `$ENV:LOCALAPPDATA\superfile`
 * **Dependencies**: ffmpeg, Nerd-Fonts. 
 

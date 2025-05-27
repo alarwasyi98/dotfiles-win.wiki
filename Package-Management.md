@@ -60,3 +60,28 @@ Invoke-RestMethod https://christitus.com/win | Invoke-Expression
 ```
 
 A handy way to check all the required program is by importing a `JSON` file that contains all requiered packages in this setup.  refer to: [winutil.json](https://github.com/alarwasyi98/dotfiles-win/blob/main/winutil.json)
+
+## Which Package Manager Should I Use?
+
+There are quite a few options, so if you need to make a quick choice, take a glance at the below.
+
+| Name       | Platforms | Pros                                                                                                                                                                     | Cons                                                                                                                                                           |
+| ---------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Winget     | Windows   | - Comes with Windows<br>- Easy, straightforward package installation<br>- Fairly detailed information about packages via winget.run                                      | - Heavy use of console to install packages<br>- winget.run isn’t first-party (community-supported)<br>- Installs packages globally                             |
+| Chocolatey | Windows   | - Easy to install<br>- Very detailed package page, with comments by community users<br>- Package search is first-party to Chocolatey itself                              | - Not included with Windows<br>- Installs packages globally<br>- Will make you crave chocolate every time you install a package 🍫                              |
+| Scoop      | Windows   | - Easy to install<br>- Package search is first-party to Scoop itself<br>- Package installation does not occur globally — packages are installed to the `scoop` directory | - Not included with Windows<br>- Package details on the page are minimal — have to read installation scripts on GitHub to understand what they are doing       |
+| WinUtil    | Windows   | - Portable and Modular. Just run a single command, there you go<br>- Has some tweaks and another built-in utilities                                                      | - Removing or modifying critical system can lead to instability<br>- It's isn't and app. Its kinda like a CLI Tools or automation tools hat runs on PowerShell |
+
+
+### Recommended Approaches
+
+- Use **Winutil** for system tweaking, debloating, and initial setup
+- Use **Scoop** for development tools and portable applications
+- Use **Winget** for mainstream applications and Microsoft Store apps
+- Keep **Chocolatey** as backup for packages not available in other managers
+
+This multi-manager approach gives you the best of all worlds while maintaining the system optimization benefits of Winutil.
+
+No matter what package management solution you use, one thing we can be sure of is that package managers save us from a lot of button-clicking on installers. They also make it a lot easier to configure a build machine or build environment to build a specific app.
+
+> Whichever package manager you choose, you’ll no doubt save some time, so enjoy!
