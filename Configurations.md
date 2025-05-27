@@ -2,19 +2,39 @@
 
 This section provides instructions and custom configuration after installing essential tools. I prioritize performance, consistency across environments, and aesthetics for daily use. Each section contains the configuration file location and key customizations applied.
 
+
+Most of these configs is associated with [Gruvbox](https://github.com/morhetz/gruvbox) colorscheme because I found it easy on eye. There's another scheme you can try as follows:
+
+- [Dracula](https://github.com/dracula/dracula-theme)
+- [Catppuccin](https://github.com/catppuccin)
+- [Cyberdream](https://github.com/scottmckendry/cyberdream.nvim)
+
+---
+
 ## Windows Terminal
 
 ![Screenshot_90](https://github.com/user-attachments/assets/be0339fc-1cfd-4156-9fa8-d83acc34387b)
 
 * **Config File**: [`setting.json`](https://github.com/alarwasyi98/dotfiles-win/tree/main/terminal)
-* **Location**: `$ENV:LOCALAPPDATA\Packages\Windows.Terminal`
+* **Location**: `$ENV:LOCALAPPDATA\Packages\Windows.Terminal...`
 * **Dependencies**: Nerd-Fonts
+
+I switch between Windows Terminal and WezTerm depending on the workflow. Here’s how I set up both with modern shell environments.
+
+* Append colorscheme(s) into [`setting.json`](https://github.com/alarwasyi98/dotfiles-win/tree/main/terminal)
+* Using [FiraCode Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/FiraCode.zip) as default font interface. [Nerd Fonts](https://nerdfonts.com) is available to install via-scoop
+* Set the font size 9 - 12 with line-height 1.2 and font-weight to Bold
+* Cursor line Bar (|)
+* Windows transparency 30% - 50% with acrylic activated
+* Padding set to be 9
 
 ## WezTerm
 
 * **Config File**: [`wezterm.lua`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/wezterm)
 * **Location**: `$ENV:USERPROFILE\.config\wezterm`
 * **Dependencies**: Nerd-Fonts
+
+The key of the appearance is located on the similarity to Windows Terminal configs. Refer to [`wezterm.lua`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/wezterm/wezterm.lua)
 
 ## Bat
 
@@ -134,6 +154,9 @@ Otherwise, you can craft your own script to automate these configuration automat
 
 ## Neovim
 
+> [!note]
+> Neovim configuration has been moved to its own dedicated repository for better versioning and modular management. You can find it [here!](https://github.com/alarwasyi98/nvim)
+
 ![Screenshot_92](https://github.com/user-attachments/assets/6827e15f-f507-4ab6-a2dd-6230627a4512)
 
 * **Config File**: [`init.lua`](https://github.com/alarwasyi98/nvim)
@@ -144,7 +167,7 @@ Neovim is a modern, highly extensible text editor that's a fork of the original 
 
 > [!important]
 > Its important to installing C Compiler / Build Tools for Language Server Protocol (LSP) capability in neovim. 
-> Simply download [This MinGW Binaries Bundle Files](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/x86_64-8.1.0-release-posix-seh-rt_v6-rev0.7z) and extract it to `C:\` directory and add `C:\\minGW64\\bin` path to `$PATH` Evironment Variable. 
+> Simply download [This MinGW Binaries Bundle Files](https://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/8.1.0/threads-posix/seh/) and extract it to `C:\` directory and add `C:\\minGW64\\bin` path to `$PATH` Evironment Variable. 
 > See [define environment variable in Windows](https://github.com/alarwasyi98/dotfiles-win/wiki/Environment-Variables)
 
 ### LazyVim Installation
@@ -218,6 +241,12 @@ The files `autocmds.lua`, `keymaps.lua`, `lazy.lua` and `options.lua` unde
 * **Config File**: [`Microsoft.PowerShell_Profile.ps1`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/powershell)
 * **Location**: `$ENV:USERPROFILE\Documents\PowerShell`
 * **Dependencies**: Terminal, Nerd-Fonts
+
+PowerShell is a modern command shell that includes the best features of other popular shells. PowerShell accept and returns .NET object and data manipulation.
+
+Actually, For flexibility and modularity, I’ve moved PowerShell repo to an individual repo. I will include it here when the Symbolic link or something like that is widely-supported.
+
+Checkout the PowerShell repository [Right Here!](https://github.com/alarwasyi98/PowerShell)
 
 ## Starship
 

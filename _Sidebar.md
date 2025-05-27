@@ -8,10 +8,11 @@
 * [Setup WSL](https://github.com/alarwasyi98/dotfiles-win/wiki/Setting-Up-WSL2)
 * [Environment Variables](https://github.com/alarwasyi98/dotfiles-win/wiki/Environment-Variables)
 * [Tweaks & Tricks](https://github.com/alarwasyi98/dotfiles-win/wiki/Tweaks-&-Tricks)
-* [Extensions](https://github.com/alarwasyi98/dotfiles-win/wiki/Extensions)
 * [FAQ](https://github.com/alarwasyi98/dotfiles-win/wiki/FAQ)
 
 ## Main Repository
 
 * [Windows Dotfiles](https://github.com/alarwasyi98/dotfiles-win)
+  * [PowerShell](https://github.com/alarwasyi98/PowerShell)
+  * [Neovim](https://github.com/alarwasyi98/nvim)
 * [Linux Dotfiles](https://github.com/alarwasyi98/dotfiles)
