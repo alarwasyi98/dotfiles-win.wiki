@@ -248,11 +248,105 @@ Actually, For flexibility and modularity, I’ve moved PowerShell repo to an ind
 
 Checkout the PowerShell repository [Right Here!](https://github.com/alarwasyi98/PowerShell)
 
+## Spicetify
+
+* **Config File**: `config-xpui.ini`
+* **Location**: `$ENV:APPDATA\spicetify`
+* **Dependencies**: Spotify Client, Git
+
+[Spicetify](https://spicetify.app/) is a multiplatform command-line tool to customize the official Spotify client that allows users to customize their Spotify appearance as they wish.
+
+You can install the program by running this command in PowerShell as Admin. 
+
+```powershell
+Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/spicetify/spicetify/cli/main/install.ps1" | Invoke-Expression
+```
+
+Otherwise, Spicetify now available in Winget for Windows-compatibility reason.
+
+```sh
+winget install --Id Spicetify.Spicetify -e --silent
+```
+
+After the installation successfully, you can configure it by downloading themes outside. I recommend the official theme repository of Spicetify. 
+
+Let's move on to configuration and theming our Spotify client. First thing first, clone the official theme repo to your local computer. 
+
+> [!note]
+> In Linux, Arch-based especially, you can find themes in [AUR](http://aur.archlinux.org)
+
+```sh
+git clone --depth=1 https://github.com/spicetify/spicetify-themes.git
+cd spicetify-themes
+```
+
+After that, copy the content of the repo to Spicetify Theme Directory. 
+
+```sh
+cp * "$(spicetify -c | Split-Path)\Themes\" -Recurse
+```
+
+Then choose which theme to apply by running:
+
+```sh
+spicetify config current_theme THEME_NAME
+```
+
+Some themes have 2 or more different color schemes. After selecting the theme you can switch between them with:
+
+```sh
+spicetify config color_scheme SCHEME_NAME
+```
+
+> [!tip]
+> In this case, i'll install `text` theme with `gruvbox` scheme so it will look like a `spotify-tui` appearance.
+> ```sh
+> # Choose the theme
+> spicetify config current_theme text
+> # apply the scheme
+> spicetify config color_scheme gruvbox
+> ```
+
 ## Starship
 
 * **Config File**: [`starship.toml`](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/starship)
 * **Location**: `$ENV:USERPROFILE\.config\starship`
 * **Dependencies**: Nerd-Fonts, Terminal, Shell
+
+[Starship](https://starship.rs) is now available in `winget`, run the following command to install it.
+
+```sh
+winget install --Id Starship.Starship -e --silent
+```
+After installation successfully, just append the [configuration file](https://github.com/alarwasyi98/dotfiles-win/tree/main/configs/starship) to `starship.toml` file. Usually located in `~/.config/starship.toml` for Linux and MacOS, and `$ENV:USERPROFILE\.config\starship` for Windows.
+
+However, it can't start automatically without `init` script. Initialize Starship by write the following line in the desired Shell Configuration File. 
+
+```sh
+# ~/.bashrc
+eval "$(starship init bash)"
+```
+
+```sh
+# ~/.zshrc
+eval "$(starship init zsh)"
+```
+
+```sh
+# ~/.config/fish/config.fish
+starship init fish | source
+```
+
+```sh
+# ~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1
+Invoke-Expression (&starship init powershell)
+```
+
+```sh
+# ../config.nu
+mkdir ($nu.data-dir | path join "vendor/autoload")
+starship init nu | save -f ($nu.data-dir | path join "vendor/autoload/starship.nu")
+```
 
 ## Superfile
 
