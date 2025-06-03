@@ -313,6 +313,9 @@ spicetify config color_scheme SCHEME_NAME
 * **Location**: `$ENV:USERPROFILE\.config\starship`
 * **Dependencies**: Nerd-Fonts, Terminal, Shell
 
+![starship-prompt-display](https://github.com/user-attachments/assets/44aeb824-f6d4-4b4d-af20-eb912a9b6c74)
+
+
 [Starship](https://starship.rs) is now available in `winget`, run the following command to install it.
 
 ```sh
