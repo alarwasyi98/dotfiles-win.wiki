@@ -17,11 +17,7 @@ This guide explains how to create a powerful, multi-bootable USB stick using [Ve
 
 ## Install Ventoy on Your USB
 
-1. Download Ventoy from the [official site](https://www.ventoy.net/en/download.html)
-2. Extract the zip, and run `Ventoy2Disk.exe` as **Administrator**
-3. Select your USB drive
-4. Click **Install** → (This will format the USB!)
-5. Once installed, your USB will contain:
+Download Ventoy from the [official site](https://www.ventoy.net/en/download.html). Extract the zip, and run `Ventoy2Disk.exe` as **Administrator** then select your USB drive listed. Click **Install** → (This will format the USB!). Once installed, your USB will contain:
 
 ```
 ├── Ventoy/
@@ -43,8 +39,8 @@ First thing you have to do is download [`autounattend.xml`](https://github.com/m
 Let's move on to the next step. Create a folder in your Ventoy USB.
 1. Create `ISO` folder in root, and put the downloaded Windows ISO File inside it
 2. Create `Templates` folder in root and put the `autounatted.xml` file inside it
-3. Run `Plugson.exe` inside extracted ventoy file
-4. Click on "Auto Install Plugin" menu and fill with absolute path to you ISO file and Answer File. 
+3. Run `Plugson.exe` inside extracted ventoy file. A new browser window should open up with a Ventoy web interface ready to go.
+4. Click on `Auto Install Plugin` menu and fill with absolute path to you ISO file and Answer File. 
 5. Click "OK" and close the window.
 
 ![alt text](image.png)
@@ -94,6 +90,7 @@ Let's move on to the next step. Create a folder in your Ventoy USB.
 ## 📎 Resources
 
 * [Ventoy Official Website](https://www.ventoy.net)
-* [Windows Answer File Generator](https://windowsafg.com/)
+* [Memtechtips Unattended Winstall](https://github.com/memstechtips/UnattendedWinstall)
+* [Windows Answer File Generator](https://schneegans.de/windows/unattend-generator/)
 * [GRUB Themes on Gnome-look.org](https://www.gnome-look.org/browse/cat/109/)
 * [Ventoy Plugins & JSON config](https://www.ventoy.net/en/plugin_theme.html)
