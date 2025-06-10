@@ -2,7 +2,7 @@
 
 * [Home](https://github.com/alarwasyi98/dotfiles-win/wiki/Home)
 * [Installing Windows](https://github.com/alarwasyi98/dotfiles-win/wiki/Installing-Windows)
-* [Package Manegement](https://github.com/alarwasyi98/dotfiles-win/wiki/Package-Management)
+* [Package Management](https://github.com/alarwasyi98/dotfiles-win/wiki/Package-Management)
 * [Applications](https://github.com/alarwasyi98/dotfiles-win/wiki/Applications)
 * [Configurations](https://github.com/alarwasyi98/dotfiles-win/wiki/Configurations)
 * [Setup WSL](https://github.com/alarwasyi98/dotfiles-win/wiki/Setting-Up-WSL2)
