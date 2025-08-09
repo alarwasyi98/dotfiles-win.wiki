@@ -1,6 +1,6 @@
-# Streamlined Windows Environtment Setup
+# Windows Installation Walkthrough and Environment Setup
 
-You are warmly welcomed to the wiki dedicated to the subject of dotfiles-win. This section provides a comprehensive overview of the installation and configuration process for essential tools and dependencies in a front-end development environment on a Windows machine. The objective is to streamline the preliminary configuration and reduce the time required for implementation by employing proven and customised environments.
+You are warmly welcomed to the wiki dedicated to the topic of [#dotfiles-windows](https://github.com/topics/dotfiles-windows). This section provides a comprehensive overview of the installation and configuration process for essential tools and dependencies in a front-end development environment on a [Windows](https://github.com/topics/windows) machine. The objective is to streamline the preliminary configuration and reduce the time required for implementation by employing proven and customized environments.
 
 ![Screenshot_87](https://github.com/user-attachments/assets/a510d673-7bf5-4872-8f42-7d52d36cccfd)
 
